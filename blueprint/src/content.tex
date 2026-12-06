@@ -1,0 +1,209 @@
+\chapter{Hilger Discs and the Osculating Circle of $S(\T)$}
+
+\begin{definition}[Hilger discs, circles, average graininess, and stability regions]
+\label{def:basic}
+\lean{UESGeometry.hilgerDisc, UESGeometry.hilgerCircle, UESGeometry.avgGraininess, UESGeometry.Hδ, UESGeometry.expStabilityComplex, UESGeometry.expStabilityReal, UESGeometry.expStability, UESGeometry.IsUniformlyExponentiallyStable, UESGeometry.US}
+\leanok
+For curvature $\gamma > 0$, the open Hilger disc is
+$\Hilg{\gamma} = \{z \in \C : |z + 1/\gamma| < 1/\gamma\}$ (and $\Hilg{0} = \{z \in \C : \Re(z) < 0\}$),
+with circle boundary $\dHilg{\gamma} = \{z \in \C : |z + 1/\gamma| = 1/\gamma\}$.
+For an unbounded-above time scale $\T$ and $t_0 \in \T$, the asymptotic average graininess is
+\[
+  \delta(\T) := \limsup_{u \to \infty,\; u \in \T} \frac{1}{u - t_0} \int_{t_0}^{u} \mu(t)\,\Delta t,
+\]
+and $\Hilg{\delta} := \Hilg{\delta(\T)}$.
+The region of exponential stability is $S(\T) = S_C(\T) \cup S_R(\T)$ (with the $\limsup$ in $S_C$
+valued in $\overline{\R}$), and the region of uniform exponential stability $\US(\T)$ consists of
+those $z \in \C$ admitting constants $M, \alpha > 0$ such that
+$|e_z(t, t_0)| \le M e^{-\alpha(t - t_0)}$ for all $t_0 \le t$ in $\T$.
+\end{definition}
+
+\begin{lemma}[Quadratic characterization of Hilger discs and monotonicity]
+\label{lem:hilger_disc}
+\uses{def:basic}
+\lean{UESGeometry.mem_hilgerDisc_iff, UESGeometry.hilgerDisc_subset_of_le, UESGeometry.hilgerDisc_muMax_subset_Hδ}
+\leanok
+For $\gamma > 0$ and $z \in \C$, $z \in \Hilg{\gamma}$ if and only if
+$2\Re(z) + |z|^2 \gamma < 0$. Consequently $0 \le \gamma_1 \le \gamma_2$ implies
+$\Hilg{\gamma_2} \subseteq \Hilg{\gamma_1}$, and when $\mu(t) \le \mumax$ on $\T$ we have
+$\Hilg{\mumax} \subseteq \Hilg{\delta(\T)}$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:basic}
+Squaring $|z + 1/\gamma| < 1/\gamma$ and clearing the positive denominator $\gamma$ yields
+$2\Re(z) + |z|^2 \gamma < 0$. Monotonicity in $\gamma$ and $\delta(\T) \le \mumax$ give the
+inclusion $\Hilg{\mumax} \subseteq \Hilg{\delta(\T)}$.
+\end{proof}
+
+\begin{theorem}[Interior inclusion $\Hilg{\delta} \cap \Reg \subseteq S$]
+\label{thm:hilger_subset_S}
+\uses{def:basic, lem:hilger_disc}
+\lean{UESGeometry.mem_expStability_of_mem_Hδ, UESGeometry.hilgerDisc_inter_regressive_subset_expStability}
+\leanok
+Suppose $\T$ is unbounded above with eventually bounded graininess averages. Then every regressive
+constant $z \in \Hilg{\delta(\T)}$ belongs to $S_C(\T) \subseteq S(\T)$.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{def:basic, lem:hilger_disc}
+For regressive $z$, applying $\ln(1 + x) \le x$ to $|1 + \mu(t)z|^2 = 1 + 2\Re(z)\mu(t) + |z|^2\mu(t)^2$
+gives $\Re(\xi_{\mu(t)}(z)) \le \Re(z) + \tfrac{1}{2}|z|^2\mu(t)$. Integrating over $[t_0, u]$,
+dividing by $u - t_0$, and passing to the $\limsup$ in $\overline{\R}$ yields a bound strictly
+below $0$ since $2\Re(z) + |z|^2 \delta(\T) < 0$.
+\end{proof}
+
+\begin{lemma}[Extremal quadratic bounds and Thales identities on $\dHilg{\gamma}$]
+\label{lem:quadratic_bounds}
+\uses{def:basic}
+\lean{UESGeometry.quadratic, UESGeometry.quadratic_bounds, UESGeometry.mem_hilgerCircle_iff, UESGeometry.mem_hilgerCircle_norm_sq, UESGeometry.m_sub_M}
+\leanok
+For $0 < \gamma < \mumax$ and $z \in \dHilg{\gamma}$, we have
+$|z|^2 = -(2/\gamma)\Re(z)$, and for all $0 \le \mu \le \mumax$,
+\[
+  m(z) := 1 - \left(\frac{\Re(z)}{|z|}\right)^2 \le |1 + z\mu|^2 \le |1 + z\mumax|^2 =: M(z),
+\]
+with exact difference $m(z) - M(z) = \frac{(2\mumax - \gamma)^2}{2\gamma}\,\Re(z)$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:basic}
+The identity $2\Re(z) + |z|^2\gamma = 0$ gives $|z|^2 = -(2/\gamma)\Re(z)$. Completing the square
+in $\mu$ establishes the lower bound $m(z)$, while factorizing $M(z) - |1 + z\mu|^2 =
+|z|^2(\mumax - \mu)(\mumax + \mu - \gamma) \ge 0$ gives the upper bound without requiring a
+positive lower bound $\mumin < \gamma$.
+\end{proof}
+
+\begin{theorem}[Osculating circle of $S(\T)$ at the origin]
+\label{thm:osculating_S}
+\uses{def:basic, lem:hilger_disc, lem:quadratic_bounds}
+\lean{UESGeometry.osculatingThreshold, UESGeometry.hilgerCircle_local_exclusion_numerator, UESGeometry.not_mem_expStability_of_mem_hilgerCircle, UESGeometry.osculatingCircle_expStability}
+\leanok
+Let $\T$ be unbounded above with bounded graininess $\mu(t) \le \mumax$. Then for every
+$0 < \gamma < \delta(\T)$, there exists $\varepsilon > 0$ (explicitly any positive number strictly
+below the threshold $\varepsilon_0(\gamma, \delta, \mumax)$) such that every
+$z \in \dHilg{\gamma} \setminus \{0\}$ with $-\varepsilon < \Re(z)$ satisfies $z \notin S(\T)$.
+Combined with Theorem~\ref{thm:hilger_subset_S}, $\Hilg{\delta}$ is the osculating circle of
+$S(\T)$ at the origin.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{lem:quadratic_bounds}
+Any $z \in \dHilg{\gamma} \setminus \{0\}$ with $-\varepsilon < \Re(z)$ (where $\varepsilon < 2/\gamma$)
+is automatically non-real and hence regressive. Using $1 - q^{-1} \le \ln q$ with
+$q = |1 + \mu(t)z|^2 \in [m(z), M(z)]$ gives a piecewise-linear lower bound on
+$2\Re(\xi_{\mu(t)}(z))$ whose $\Delta$-integral average is frequently strictly positive along a
+sequence achieving $\delta(\T)$.
+\end{proof}
+
+\chapter{Mean-Stationarity and Uniform Exponential Stability}
+
+\begin{definition}[Mean-stationary and periodic time scales]
+\label{def:mean_stationary}
+\uses{def:basic}
+\lean{UESGeometry.IsMeanStationary, UESGeometry.IsPeriodic}
+\leanok
+A time scale $\T$ is \emph{mean-stationary} with respect to $\delta \in \R$ if there exists
+$K \ge 0$ such that $\int_u^v (\mu(t) - \delta)\,\Delta t \le K$ for all $u \le v$ in $\T$.
+It is \emph{periodic} of period $P > 0$ if $t + P \in \T$ and $\mu(t + P) = \mu(t)$ for all
+$t \in \T$.
+\end{definition}
+
+\begin{lemma}[Convergence-rate characterization and periodic time scales]
+\label{lem:mean_stationary_props}
+\uses{def:mean_stationary}
+\lean{UESGeometry.meanStationary_iff, UESGeometry.meanStationary_iff_rate, UESGeometry.avgGraininess_eq_period_average, UESGeometry.isMeanStationary_of_periodic}
+\leanok
+Mean-stationarity is equivalent to the uniform rate bound
+$\frac{1}{v - u}\int_u^v \mu(t)\,\Delta t - \delta \le \frac{K}{v - u}$ for all $u < v$ in $\T$.
+Moreover, every periodic time scale of period $P > 0$ has
+$\delta(\T) = \frac{1}{P}\int_{t_0}^{t_0 + P} \mu(t)\,\Delta t$ and is mean-stationary with
+respect to $\delta(\T)$.
+\end{lemma}
+\begin{proof}
+\leanok
+\uses{def:mean_stationary}
+Dividing by $v - u > 0$ proves the rate characterization. For periodic $\T$, decomposing any
+interval $[u, v]$ into full periods of length $P$ plus a remainder of length $< P$ bounds
+$\int_u^v (\mu(t) - \delta)\,\Delta t$ uniformly by $\int_{t_0}^{t_0 + P} \mu(t)\,\Delta t$.
+\end{proof}
+
+\begin{theorem}[Mean-stationarity implies $\Hilg{\delta} \cap \Reg \subseteq \US$ and osculating circle of $\US$]
+\label{thm:osculating_US}
+\uses{def:basic, def:mean_stationary, thm:osculating_S}
+\lean{UESGeometry.mem_expStability_of_mem_US, UESGeometry.mem_US_of_mem_Hδ, UESGeometry.hilgerDisc_inter_regressive_subset_US, UESGeometry.osculatingCircle_US}
+\leanok
+Every regressive $z \in \US(\T)$ belongs to $S(\T)$. If $\T$ is unbounded above and mean-stationary
+with respect to $\delta(\T)$, then every regressive $z \in \Hilg{\delta(\T)}$ belongs to
+$\US(\T)$ with decay rate $\alpha = -(\Re(z) + \tfrac{1}{2}|z|^2\delta(\T)) > 0$ and prefactor
+$M = \exp(\tfrac{1}{2}|z|^2 K)$. When $\T$ also has bounded graininess, for every
+$0 < \gamma < \delta(\T)$ there exists $\varepsilon > 0$ such that
+$(\dHilg{\gamma} \setminus \{0\}) \cap \{-\varepsilon < \Re(z)\}$ is disjoint from $\US(\T)$,
+so $\Hilg{\delta}$ is the osculating circle to $\US(\T)$ at the origin.
+\end{theorem}
+\begin{proof}
+\leanok
+\uses{def:mean_stationary, thm:osculating_S}
+Taking logarithms in $|e_z(u, t_0)| \le M e^{-\alpha(u - t_0)}$ gives $\US \cap \Reg \subseteq S$.
+Conversely, combining $\int_u^v \Re(\xi_{\mu(s)}(z))\,\Delta s \le \Re(z)(v - u) + \tfrac{1}{2}|z|^2
+\int_u^v \mu(s)\,\Delta s$ with $\int_u^v (\mu(s) - \delta)\,\Delta s \le K$ directly yields the
+uniform exponential bound. Combining $\US \cap \Reg \subseteq S$ with Theorem~\ref{thm:osculating_S}
+establishes the osculating-circle exclusion for $\US(\T)$.
+\end{proof}
+
+\chapter{Examples and Counterexamples}
+
+\begin{example}[Pulse time scale $P[a, b]$]
+\label{ex:pulse}
+\uses{lem:mean_stationary_props}
+\lean{UESGeometry.pulseTimeScale, UESGeometry.isPeriodic_pulseTimeScale, UESGeometry.avgGraininess_pulseTimeScale, UESGeometry.isMeanStationary_pulseTimeScale}
+\leanok
+For $a, b > 0$, the pulse time scale $P[a, b] = \bigcup_{k \in \Z} [k(a+b), k(a+b)+a]$ is periodic
+of period $a + b$, mean-stationary, and satisfies $\delta(P[a, b]) = b^2 / (a + b)$.
+\end{example}
+
+\begin{example}[Non-periodic scale $\Tnp$ and failure of $\Hilg{\delta} \subseteq \US$]
+\label{ex:nonperiodic}
+\uses{def:basic, def:mean_stationary}
+\lean{UESGeometry.nonPeriodic12, UESGeometry.not_isPeriodic_nonPeriodic12, UESGeometry.avgGraininess_nonPeriodic12, UESGeometry.neg_eleven_tenths_mem_Hδ_nonPeriodic12, UESGeometry.neg_eleven_tenths_isRegressive_nonPeriodic12, UESGeometry.neg_eleven_tenths_not_mem_US_nonPeriodic12}
+\leanok
+The discrete scale $\Tnp$ with graininess sequence $\{1, 2, 1, 1, 2, 2, 1, 1, 1, 2, 2, 2, \dots\}$
+is non-periodic with $\delta(\Tnp) = 5/3$. The regressive eigenvalue $z = -11/10$ lies in
+$\Hilg{5/3}$ but not in $\US(\Tnp)$ because arbitrarily long blocks of graininess $2$ yield growth
+factors $(6/5)^N$, showing $\Hilg{\delta} \nsubseteq \US$ in general.
+\end{example}
+
+\begin{example}[Repeated Cantor ternary set and Doan et al.'s conjecture]
+\label{ex:cantor}
+\uses{lem:mean_stationary_props}
+\lean{UESGeometry.deltaIntegral_mu_eq_tsum_sq, UESGeometry.repeatedCantorTimeScale, UESGeometry.isPeriodic_repeatedCantor, UESGeometry.deltaIntegral_mu_repeatedCantor_unit, UESGeometry.avgGraininess_repeatedCantor, UESGeometry.osculatingRadius_repeatedCantor, UESGeometry.isMeanStationary_repeatedCantor}
+\leanok
+For any time scale $\T$ and $a \le b$ in $\T$,
+$\int_a^b \mu(t)\,\Delta t = \sum_{r \in \mathrm{RS}(\T) \cap [a, b)} \mu(r)^2$.
+Applying this formula and the self-similarity $C = \frac{1}{3}C \cup \frac{2 + C}{3}$ to the
+1-periodic repeated Cantor ternary set gives
+$I = \frac{1}{9}I + \frac{1}{9} + \frac{1}{9}I$, so $\delta = I = 1/7$ and the osculating circle
+has radius $7$, settling the open conjecture of Doan et al.
+\end{example}
+
+\begin{example}[Necessity of bounded graininess]
+\label{ex:unbounded}
+\uses{def:basic, thm:osculating_S}
+\lean{UESGeometry.unboundedGraininess, UESGeometry.avgGraininess_unboundedGraininess, UESGeometry.mem_expStability_unboundedGraininess_of_re_neg, UESGeometry.osculatingCircle_fails_unboundedGraininess}
+\leanok
+For $\T = \bigcup_{n=0}^{\infty} [a_n, a_n + n(n+1)]$ with $a_n = n(n+1)(2n+1)/6$, the graininess
+is unbounded ($\mu(b_n) = n + 1$), yet $\delta(\T) = 1$. Every regressive $z$ with $\Re(z) < 0$
+lies in $S(\T)$, so every non-real point of $\dHilg{\gamma}$ ($0 < \gamma < 1$) lies in $S(\T)$
+and $\Hilg{\delta}$ is not the osculating circle of $S(\T)$ at $0$.
+\end{example}
+
+\begin{example}[Mean-stationary, non-periodic Thue--Morse time scale]
+\label{ex:thue_morse}
+\uses{def:mean_stationary, thm:osculating_US}
+\lean{UESGeometry.thueMorseTimeScale, UESGeometry.not_isPeriodic_thueMorse, UESGeometry.avgGraininess_thueMorse, UESGeometry.isMeanStationary_thueMorse, UESGeometry.hilgerDisc_subset_US_thueMorse}
+\leanok
+The discrete time scale $\Ttm$ whose graininess sequence is the Thue--Morse sequence on $\{1, 2\}$
+is non-periodic, satisfies $\delta(\Ttm) = 5/3$, and is mean-stationary with exact uniform constant
+$K = 4/3$. By Theorem~\ref{thm:osculating_US}, $\Hilg{5/3} \cap \Reg \subseteq \US(\Ttm)$,
+demonstrating that mean-stationary time scales strictly extend the periodic class.
+\end{example}

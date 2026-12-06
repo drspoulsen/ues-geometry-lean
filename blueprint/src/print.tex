@@ -1,0 +1,29 @@
+\documentclass[a4paper]{report}
+
+\usepackage{geometry}
+\usepackage{expl3}
+\usepackage{amssymb, amsthm, mathtools}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=magenta,citecolor=blue]{hyperref}
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+
+\input{macros/common}
+\input{macros/print}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Geometry of the Region of Uniform Exponential Stability for Linear Time Invariant Dynamic Equations on Time Scales\\
+{\large Lean 4 Formalization Blueprint (AFTS-2026-002)}}
+\author{Dylan Poulsen, John M. Davis, and Ian A. Gravagne}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\input{content}
+\end{document}
