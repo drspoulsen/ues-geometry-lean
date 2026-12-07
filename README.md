@@ -7,7 +7,7 @@ A complete, machine-verified Lean 4 / Mathlib formalization of:
 > **DCDIS Series A: Mathematical Analysis**, Vol. 25, No. 3 (2018), pp. 159–173
 > (and Chapter 5.1 of Poulsen's 2015 Baylor Ph.D. dissertation, *Stability and Control on Stochastic Time Scales*).
 
-Built on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/TimeScales) (`v0.2.0`) and Lean `v4.36.0` with **zero `sorry`s** and **standard axioms only** (`propext`, `Classical.choice`, `Quot.sound`).
+Built on [`timescales-lean/TimeScales`](https://github.com/timescales-lean/TimeScales) (`v0.4.0`) and Lean `v4.36.0` with **zero `sorry`s** and **standard axioms only** (`propext`, `Classical.choice`, `Quot.sound`).
 
 - **Interactive Blueprint:** `https://dylanpoulsen.com/ues-geometry-lean/blueprint/`
 - **Searchable API Docs:** `https://dylanpoulsen.com/ues-geometry-lean/docs/`

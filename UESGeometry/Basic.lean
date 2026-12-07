@@ -3,7 +3,7 @@ Copyright (c) 2026 Dylan Poulsen, John M. Davis, and Ian A. Gravagne. All rights
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dylan Poulsen, John M. Davis, Ian A. Gravagne
 -/
-import TimeScales
+import TimeScales.HilgerPlane
 
 /-!
 # Basic Definitions for Uniform Exponential Stability Geometry
